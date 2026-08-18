@@ -1,0 +1,69 @@
+import numpy as np
+
+# Small grayscale image
+image = np.array([
+    [50,  55,  52,  50],
+    [48, 200,  60,  55],
+    [52,  58,  65,  62],
+    [50,  54,  60,  58]
+], dtype=float)
+
+rows, cols = image.shape
+
+# Create updated image
+updated = image.copy()
+
+# MRF smoothing using neighboring pixels
+for i in range(rows):
+    for j in range(cols):
+
+        neighbors = []
+
+        # Top
+        if i > 0:
+            neighbors.append(image[i-1, j])
+
+        # Bottom
+        if i < rows-1:
+            neighbors.append(image[i+1, j])
+
+        # Left
+        if j > 0:
+            neighbors.append(image[i, j-1])
+
+        # Right
+        if j < cols-1:
+            neighbors.append(image[i, j+1])
+
+        # Average of neighboring pixels
+        updated[i, j] = np.mean(neighbors)
+
+# Display results
+print("Original Image:")
+print(image.astype(int))
+
+print("\nUpdated Image after MRF Smoothing:")
+print(updated.astype(int))
+
+# Display graph relationships
+print("\nPixel Neighbour Relationships:")
+
+for i in range(rows):
+    for j in range(cols):
+
+        node = (i, j)
+        neighbors = []
+
+        if i > 0:
+            neighbors.append((i-1, j))
+
+        if i < rows-1:
+            neighbors.append((i+1, j))
+
+        if j > 0:
+            neighbors.append((i, j-1))
+
+        if j < cols-1:
+            neighbors.append((i, j+1))
+
+        print(node, "->", neighbors)
