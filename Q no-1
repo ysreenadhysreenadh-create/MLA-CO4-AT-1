@@ -1,54 +1,45 @@
 # Bayesian Network for Diabetes Prediction
-from pgmpy.models import DiscreteBayesianNetwork
-from pgmpy.factors.discrete import TabularCPD
-from pgmpy.inference import VariableElimination
-# Create Bayesian Network
-model = DiscreteBayesianNetwork([
-    ('Obesity', 'Diabetes'),
-    ('HighBloodSugar', 'Diabetes')
-])
-cpd_obesity = TabularCPD(
-    variable='Obesity',
-    variable_card=2,
-    values=[[0.7], [0.3]],
-    state_names={'Obesity': ['No', 'Yes']}
-)
+
+# CPT for Obesity
+# P(Obesity)
+P_Obesity = {
+    "Yes": 0.3,
+    "No": 0.7
+}
+
 # CPT for High Blood Sugar
-cpd_sugar = TabularCPD(
-    variable='HighBloodSugar',
-    variable_card=2,
-    values=[[0.6], [0.4]],
-    state_names={'HighBloodSugar': ['No', 'Yes']}
-)
-cpd_diabetes = TabularCPD(
-    variable='Diabetes',
-    variable_card=2,
-    values=[
-        [0.95, 0.80, 0.70, 0.20],
-        [0.05, 0.20, 0.30, 0.80]
-    ],
-    evidence=['Obesity', 'HighBloodSugar'],
-    evidence_card=[2, 2],
-    state_names={
-        'Diabetes': ['No', 'Yes'],
-        'Obesity': ['No', 'Yes'],
-        'HighBloodSugar': ['No', 'Yes']
-    }
-)
-model.add_cpds(cpd_obesity, cpd_sugar, cpd_diabetes)
-print("Model valid:", model.check_model())
-inference = VariableElimination(model)
-result = inference.query(
-    variables=['Diabetes'],
-    evidence={
-        'Obesity': 'Yes',
-        'HighBloodSugar': 'Yes'
-    }
-)
-print("\nProbability of Diabetes:")
-print(result)
-print(
-    "\nPredicted Probability of Diabetes =",
-    round(result.values[1] * 100, 2),
-    "%"
-)
+# P(HighBloodSugar)
+P_Sugar = {
+    "Yes": 0.4,
+    "No": 0.6
+}
+
+# CPT for Diabetes
+# P(Diabetes | Obesity, HighBloodSugar)
+P_Diabetes = {
+    ("Yes", "Yes"): 0.80,
+    ("Yes", "No"): 0.30,
+    ("No", "Yes"): 0.40,
+    ("No", "No"): 0.05
+}
+
+# Given symptoms
+obesity = "Yes"
+high_sugar = "Yes"
+
+# Probabilistic inference
+diabetes_probability = P_Diabetes[(obesity, high_sugar)]
+
+# Display results
+print("sreenadh 192525166")
+print("Bayesian Network for Diabetes Prediction")
+print("-----------------------------------------")
+
+print("Obesity:", obesity)
+print("High Blood Sugar:", high_sugar)
+
+print("\nPredicted Probability of Diabetes:",
+      diabetes_probability)
+
+print("Predicted Probability (%):",
+      diabetes_probability * 100, "%")
