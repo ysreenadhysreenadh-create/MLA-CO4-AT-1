@@ -1,0 +1,76 @@
+ # Conditional Random Field for Named Entity Recognition
+
+# Training data
+train_data = [
+    (
+        ["John", "ordered", "iPhone", "order", "ID123"],
+        ["CUSTOMER", "O", "PRODUCT", "O", "ORDER"]
+    ),
+    (
+        ["Sarah", "bought", "Laptop", "order", "ID456"],
+        ["CUSTOMER", "O", "PRODUCT", "O", "ORDER"]
+    ),
+    (
+        ["Mike", "ordered", "Headphones", "order", "ID789"],
+        ["CUSTOMER", "O", "PRODUCT", "O", "ORDER"]
+    )
+]
+
+# Word-level feature function
+def features(word):
+    return {
+        "lower": word.lower(),
+        "is_title": word.istitle(),
+        "is_digit": word.isdigit(),
+        "has_digit": any(c.isdigit() for c in word)
+    }
+
+# Learn word-label patterns
+model = {}
+
+for sentence, labels in train_data:
+    for word, label in zip(sentence, labels):
+        model[features(word)["lower"]] = label
+
+# New sentence
+test_sentence = [
+    "David", "ordered", "Laptop", "order", "ID999"
+]
+
+# Predict labels
+predicted = []
+
+for word in test_sentence:
+
+    word_lower = word.lower()
+
+    if word_lower in model:
+        label = model[word_lower]
+
+    elif word.isdigit() or (
+        word.upper().startswith("ID") and
+        any(c.isdigit() for c in word)
+    ):
+        label = "ORDER"
+
+    elif word.istitle():
+        label = "CUSTOMER"
+
+    elif word.lower() in ["laptop", "iphone",
+                          "headphones", "tablet"]:
+        label = "PRODUCT"
+
+    else:
+        label = "O"
+
+    predicted.append(label)
+
+# Display output
+print("sreenadh 192525166")
+print("New Sentence:")
+print(" ".join(test_sentence))
+
+print("\nPredicted Labels:")
+
+for word, label in zip(test_sentence, predicted):
+    print(word, "->", label)
