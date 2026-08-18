@@ -1,0 +1,45 @@
+# Bayesian Network for Diabetes Prediction
+
+# CPT for Obesity
+# P(Obesity)
+P_Obesity = {
+    "Yes": 0.3,
+    "No": 0.7
+}
+
+# CPT for High Blood Sugar
+# P(HighBloodSugar)
+P_Sugar = {
+    "Yes": 0.4,
+    "No": 0.6
+}
+
+# CPT for Diabetes
+# P(Diabetes | Obesity, HighBloodSugar)
+P_Diabetes = {
+    ("Yes", "Yes"): 0.80,
+    ("Yes", "No"): 0.30,
+    ("No", "Yes"): 0.40,
+    ("No", "No"): 0.05
+}
+
+# Given symptoms
+obesity = "Yes"
+high_sugar = "Yes"
+
+# Probabilistic inference
+diabetes_probability = P_Diabetes[(obesity, high_sugar)]
+
+# Display results
+print("sreenadh 192525166")
+print("Bayesian Network for Diabetes Prediction")
+print("-----------------------------------------")
+
+print("Obesity:", obesity)
+print("High Blood Sugar:", high_sugar)
+
+print("\nPredicted Probability of Diabetes:",
+      diabetes_probability)
+
+print("Predicted Probability (%):",
+      diabetes_probability * 100, "%")
